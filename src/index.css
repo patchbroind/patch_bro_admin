@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-primary: #f59e0b;
+    --brand-hover: #d97706;
+    --bg-app: #020617;
+    --bg-surface: #0f172a;
+    --bg-card: #0f172a;
+    --border-subtle: #1e293b;
+    --border-strong: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+  }
+
+  /* Custom Sleek Dark Ops Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090d16;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-slate-900/75 backdrop-blur-md border border-slate-800/80 rounded-xl shadow-xl shadow-black/20;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-200 hover:border-slate-700 hover:bg-slate-900/90 hover:shadow-slate-900/30;
+  }
+
+  .stat-glow {
+    position: relative;
+  }
+  .stat-glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.08), transparent 70%);
+  }
+
+  .badge-pulse {
+    position: relative;
+  }
+  .badge-pulse::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    opacity: 0.75;
+  }
+}
